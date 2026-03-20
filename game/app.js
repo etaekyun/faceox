@@ -116,7 +116,7 @@ function startGame() {
       id: s.id, title: s.title, imageUrl: s.image, emoji: s.emoji, isUser: false,
     }));
   } else {
-    alert('사진을 업로드하거나 기본 이미지 파일을 jpg/ 폴더에 넣어주세요.');
+    alert('위의 업로드 영역에서 사진을 선택해주세요.');
     return;
   }
 

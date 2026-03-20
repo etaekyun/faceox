@@ -390,10 +390,7 @@ class Renderer {
     })
     .catch(err => {
       loadingOverlay.style.display = 'none';
-      const msg = stageData.isUser
-        ? `이미지 로드 실패: ${err.message}`
-        : `이미지 로드 실패: ${err.message}\n\n기본 스테이지는 로컬 서버 실행이 필요합니다.\n터미널에서: python -m http.server 8080`;
-      alert(msg);
+      alert(`이미지 로드 실패: ${err.message}`);
     });
 
   // ── 캔버스 클릭 ─────────────────────────────────────────────────
