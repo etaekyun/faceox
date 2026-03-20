@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>틀린그림찾기 - 게임</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- Loading overlay -->
+<div id="loading-overlay">
+  <div class="loading-spinner"></div>
+  <p class="loading-text">이미지를 불러오는 중...</p>
+</div>
+
+<!-- ===== Game Layout ===== -->
+<div class="game-page">
+
+  <!-- HUD -->
+  <div class="game-hud">
+    <button class="hud-back" id="btn-back" title="홈으로">◀</button>
+
+    <div class="hud-title" id="hud-stage-name">스테이지</div>
+
+    <!-- Found dots -->
+    <div class="found-dots" id="found-dots"></div>
+
+    <!-- Stats -->
+    <div class="hud-stat found-val">
+      <span class="hud-stat-val" id="hud-found">0/3</span>
+      <span class="hud-stat-lbl">발견</span>
+    </div>
+
+    <!-- Hint -->
+    <button class="hint-btn" id="hint-btn">
+      💡 힌트 <span id="hud-hint">–</span>
+    </button>
+  </div>
+
+  <!-- Canvas area -->
+  <div class="game-area">
+
+    <div class="canvas-label-row">
+      <div class="canvas-label">원본</div>
+      <div class="canvas-label">찾아보세요!</div>
+    </div>
+
+    <div class="canvas-wrap">
+      <div class="canvas-container" id="wrap1">
+        <canvas id="canvas1"></canvas>
+      </div>
+      <div class="canvas-container" id="wrap2">
+        <canvas id="canvas2"></canvas>
+      </div>
+    </div>
+
+    <div style="font-size:13px;color:var(--text2);text-align:center;padding:4px 0;">
+      두 그림의 <strong style="color:var(--accent)">다른 점 3가지</strong>를 클릭하여 찾아보세요
+    </div>
+
+  </div>
+
+</div><!-- /game-page -->
+
+
+<!-- ===== STAGE CLEAR Overlay ===== -->
+<div class="overlay" id="overlay-clear">
+  <div class="overlay-card">
+    <div class="overlay-icon">🎉</div>
+    <h2 class="overlay-title clear">스테이지 클리어!</h2>
+    <p class="overlay-msg">모든 차이점을 찾았습니다. 대단해요!</p>
+
+    <div class="overlay-score-row">
+      <div class="overlay-score-item">
+        <div class="overlay-score-val" id="clear-found">3/3</div>
+        <div class="overlay-score-lbl">발견 수</div>
+      </div>
+    </div>
+
+    <div class="overlay-btns">
+      <button class="btn btn-primary" id="btn-next">다음 스테이지 ▶</button>
+      <button class="btn btn-secondary" id="btn-replay-clear">🔄 다시 하기</button>
+      <button class="btn btn-ghost" id="btn-home-clear">🏠 홈으로</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== GAME OVER Overlay ===== -->
+<div class="overlay" id="overlay-gameover">
+  <div class="overlay-card">
+    <div class="overlay-icon">⏰</div>
+    <h2 class="overlay-title gameover">시간 초과!</h2>
+    <p class="overlay-msg">아쉽게도 시간이 다 됐어요. 다시 도전해보세요!</p>
+
+    <div class="overlay-score-row">
+      <div class="overlay-score-item">
+        <div class="overlay-score-val" id="gameover-found">0 / 3</div>
+        <div class="overlay-score-lbl">발견 수</div>
+      </div>
+    </div>
+
+    <div class="overlay-btns">
+      <button class="btn btn-primary" id="btn-retry">🔄 다시 도전</button>
+      <button class="btn btn-ghost" id="btn-home-gameover">🏠 홈으로</button>
+    </div>
+  </div>
+</div>
+
+<script src="stages.js"></script>
+<script src="game.js"></script>
+
+<script>
+  // found 카운트를 HUD에 동기화
+  (function() {
+    const origCheck = GameEngine.prototype.checkClick;
+    // 발견 수 표시는 game.js의 markDotFound와 함께 처리됨
+    // hud-found 업데이트는 dot count로 계산
+    const dotsObs = new MutationObserver(() => {
+      const found = document.querySelectorAll('.found-dot.found').length;
+      const el = document.getElementById('hud-found');
+      if (el) el.textContent = `${found}/3`;
+    });
+    dotsObs.observe(document.getElementById('found-dots'), { subtree: true, attributes: true, attributeFilter: ['class'] });
+  })();
+</script>
+</body>
+</html>

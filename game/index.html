@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>틀린그림찾기</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- Header -->
+<header class="home-header">
+  <div class="home-logo">🔍</div>
+  <h1 class="home-title">틀린그림찾기</h1>
+  <p class="home-subtitle">두 그림의 다른 점 3가지를 찾아보세요!</p>
+</header>
+
+<div class="home-body">
+
+  <!-- 사진 업로드 -->
+  <section class="upload-section">
+    <div class="section-label">📁 사진 업로드</div>
+    <div class="upload-zone" id="upload-zone">
+      <input type="file" id="img-input" multiple accept="image/*" style="display:none"/>
+      <div class="upload-zone-icon">🖼️</div>
+      <p class="upload-zone-title">클릭하거나 이미지를 드래그하세요</p>
+      <p class="upload-zone-sub">JPG, PNG 등 모든 이미지 · 여러 장 가능</p>
+    </div>
+
+    <!-- 업로드된 파일 목록 -->
+    <div id="user-stages-wrap" style="display:none">
+      <div class="user-stages-header">
+        <span id="user-count-label">0장 선택됨</span>
+        <button class="btn-clear-user" id="btn-clear-user">✕ 초기화</button>
+      </div>
+      <div class="uploaded-thumbs" id="uploaded-thumbs"></div>
+    </div>
+  </section>
+
+  <!-- 시작 버튼 -->
+  <div class="start-section">
+    <button class="btn-start" id="btn-start">
+      <span class="btn-start-icon">▶</span>
+      시작하기
+    </button>
+    <p class="start-hint" id="start-hint" style="display:none"></p>
+  </div>
+
+</div><!-- /home-body -->
+
+<script src="stages.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
